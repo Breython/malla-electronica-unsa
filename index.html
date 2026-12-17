@@ -1,30 +1,406 @@
+
 <!doctype html>
 <html lang="es">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#761e30">
-<meta name="description" content="Malla curricular interactiva de Ingeniería Electrónica UNSA, Planes 2017 y 2025. Prerrequisitos y créditos.">
-<title>Malla curricular | Ingeniería Electrónica UNSA</title>
-<link rel="icon" href="./public/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="./src/App.css">
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#761e30">
+    <meta name="description" content="Malla curricular interactiva de Ingeniería Electrónica UNSA, Planes 2017 y 2025. Prerrequisitos y créditos.">
+
+    <title>Malla curricular | Ingeniería Electrónica UNSA</title>
+
+    <link rel="icon" href="./public/favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="./src/App.css">
 </head>
+
 <body>
+
 <div id="app">
-<header class="hero">
-  <div class="brand"><div class="brand-icon" aria-hidden="true"><svg viewBox="0 0 40 40" fill="none"><path d="M8 13h24v14H8zM13 8v5m7-5v5m7-5v5M13 27v5m7-5v5m7-5v5M3 18h5m-5 5h5m24-5h5m-5 5h5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M13 21h5l3-5 4 8 2-3h4" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg></div><div><div class="eyebrow">UNSA · ESCUELA PROFESIONAL</div><h1>Ingeniería Electrónica</h1><div class="subtitle">Malla curricular interactiva <span>·</span> <strong id="active-plan">Plan de estudios 2025</strong></div></div></div>
-  <div class="header-actions"><a id="official-link" class="header-link" href="./public/plan-2025.pdf" target="_blank" rel="noopener">Plan oficial ↗</a><button id="theme" class="header-link" type="button" aria-label="Cambiar tema">◐ <span>Tema</span></button></div>
-</header>
-<section class="toolbar" aria-label="Herramientas de la malla">
-  <div class="plan-picker"><span class="plan-caption">PLAN DE ESTUDIOS</span><div class="plan-options" role="group" aria-label="Seleccionar plan de estudios"><button type="button" class="plan-option" data-plan="2017" aria-pressed="false">2017</button><button type="button" class="plan-option" data-plan="2025" aria-pressed="true">2025</button></div></div>
-  <div class="search-wrap"><span aria-hidden="true">⌕</span><input id="search" type="search" placeholder="Buscar asignatura o código…" aria-label="Buscar asignatura o código" autocomplete="off"><span id="search-count" aria-live="polite"></span></div>
-  <div class="tool-actions"><label class="year-label"><span>Año</span><select id="year" aria-label="Ir al año"><option value="0">Todos</option><option value="1">1.º año</option><option value="2">2.º año</option><option value="3">3.º año</option><option value="4">4.º año</option><option value="5">5.º año</option></select></label><button id="clear" class="btn" type="button">Limpiar selección</button><button id="progress-toggle" class="btn primary" type="button" aria-pressed="false">Mi avance</button></div>
-</section>
-<section id="progress" class="progress-panel" hidden aria-label="Seguimiento académico"><div class="progress-head"><div><strong>Mi avance académico</strong><p>Marca cada grupo aprobado (teoría y laboratorio juntos). Se guarda solo en este navegador.</p></div><button id="reset" class="btn" type="button">Restablecer</button></div><div class="progress-stats"><div><span id="credit-total" class="stat-number">0</span><small>créditos aprobados</small></div><div><span id="approved-total" class="stat-number">0/73</span><small>grupos aprobados</small></div><div id="threshold-box-155"><span id="threshold-155" class="stat-number">155</span><small>créditos para IX</small></div><div id="threshold-box-175"><span id="threshold-175" class="stat-number">175</span><small>créditos para X</small></div></div><p class="progress-note">Simulación referencial del plan; no sustituye la matrícula del SAA. Se cuentan solo los electivos que marques.</p></section>
-<section class="legend" aria-label="Leyenda"><span><i class="dot selected"></i> Seleccionado</span><span><i class="dot prereq"></i> Prerrequisitos</span><span><i class="dot dependent"></i> Dependientes</span><span><i class="dot elective"></i> Electivo</span><span id="threshold-legend"><i class="dot threshold"></i> Créditos mínimos</span><span id="progress-legend" hidden><i class="dot approved"></i> Aprobado</span><span class="hint">Selecciona un curso para ver sus conexiones.</span></section>
-<main class="workspace"><section class="graph" aria-label="Mapa curricular"><div class="viewport" id="viewport" tabindex="0" aria-label="Malla desplazable"><div id="sizer"><div id="canvas"><div id="columns"></div><svg id="edges" aria-hidden="true"></svg></div></div></div><div class="zoom-tools" aria-label="Zoom"><button id="minus" title="Alejar" aria-label="Alejar">−</button><button id="zoom-label" title="Restablecer zoom">100%</button><button id="plus" title="Acercar" aria-label="Acercar">+</button><button id="fit" title="Ver malla completa" aria-label="Ver malla completa">⛶</button></div></section>
-<aside id="details" class="details" aria-label="Información de la asignatura"><div id="detail-content"></div></aside></main>
-<footer>Centro de estudiantes de Ingeniería Electrónica 2026 · Universidad Nacional de San Agustín de Arequipa <span id="footer-plan">Plan 2025 · Fuente: SAA, 16/12/2026</span></footer>
+
+    <!-- ENCABEZADO -->
+    <header class="hero">
+
+        <div class="brand">
+
+            <div class="brand-icon">
+                <img
+                    src="./public/logo-ce-epie.webp"
+                    alt="Centro de Estudiantes CE-EPIE 2026"
+                    width="76"
+                    height="76"
+                >
+            </div>
+
+            <div>
+                <div class="eyebrow">
+                    UNSA · ESCUELA PROFESIONAL
+                </div>
+
+                <h1>Ingeniería Electrónica</h1>
+
+                <div class="subtitle">
+                    Malla curricular interactiva
+                    <span>·</span>
+                    <strong id="active-plan">
+                        Plan de estudios 2025
+                    </strong>
+                </div>
+            </div>
+
+        </div>
+
+        <div class="header-actions">
+
+            <a
+                id="official-link"
+                class="header-link"
+                href="./public/plan-2025.pdf"
+                target="_blank"
+                rel="noopener"
+            >
+                Plan oficial ↗
+            </a>
+
+            <button
+                id="theme"
+                class="header-link"
+                type="button"
+                aria-label="Cambiar tema"
+            >
+                ◐ <span>Tema</span>
+            </button>
+
+        </div>
+
+    </header>
+
+    <!-- BARRA DE HERRAMIENTAS -->
+    <section class="toolbar" aria-label="Herramientas de la malla">
+
+        <div class="plan-picker">
+
+            <span class="plan-caption">
+                PLAN DE ESTUDIOS
+            </span>
+
+            <div
+                class="plan-options"
+                role="group"
+                aria-label="Seleccionar plan de estudios"
+            >
+
+                <button
+                    type="button"
+                    class="plan-option"
+                    data-plan="2017"
+                    aria-pressed="false"
+                >
+                    2017
+                </button>
+
+                <button
+                    type="button"
+                    class="plan-option"
+                    data-plan="2025"
+                    aria-pressed="true"
+                >
+                    2025
+                </button>
+
+            </div>
+
+        </div>
+
+        <!-- BUSCADOR -->
+        <div class="search-wrap">
+
+            <span aria-hidden="true">⌕</span>
+
+            <input
+                id="search"
+                type="search"
+                placeholder="Buscar asignatura o código…"
+                aria-label="Buscar asignatura o código"
+                autocomplete="off"
+            >
+
+            <span
+                id="search-count"
+                aria-live="polite"
+            ></span>
+
+        </div>
+
+        <!-- CONTROLES -->
+        <div class="tool-actions">
+
+            <label class="year-label">
+
+                <span>Año</span>
+
+                <select id="year" aria-label="Ir al año">
+
+                    <option value="0">Todos</option>
+                    <option value="1">1.º año</option>
+                    <option value="2">2.º año</option>
+                    <option value="3">3.º año</option>
+                    <option value="4">4.º año</option>
+                    <option value="5">5.º año</option>
+
+                </select>
+
+            </label>
+
+            <button
+                id="clear"
+                class="btn"
+                type="button"
+            >
+                Limpiar selección
+            </button>
+
+            <button
+                id="progress-toggle"
+                class="btn primary"
+                type="button"
+                aria-pressed="false"
+            >
+                Mi avance
+            </button>
+
+        </div>
+
+    </section>
+
+    <!-- SEGUIMIENTO ACADÉMICO -->
+    <section
+        id="progress"
+        class="progress-panel"
+        hidden
+        aria-label="Seguimiento académico"
+    >
+
+        <div class="progress-head">
+
+            <div>
+
+                <strong>Mi avance académico</strong>
+
+                <p>
+                    Marca cada grupo aprobado (teoría y laboratorio
+                    juntos). Se guarda solo en este navegador.
+                </p>
+
+            </div>
+
+            <button
+                id="reset"
+                class="btn"
+                type="button"
+            >
+                Restablecer
+            </button>
+
+        </div>
+
+        <div class="progress-stats">
+
+            <div>
+
+                <span
+                    id="credit-total"
+                    class="stat-number"
+                >
+                    0
+                </span>
+
+                <small>créditos aprobados</small>
+
+            </div>
+
+            <div>
+
+                <span
+                    id="approved-total"
+                    class="stat-number"
+                >
+                    0/73
+                </span>
+
+                <small>grupos aprobados</small>
+
+            </div>
+
+            <div id="threshold-box-155">
+
+                <span
+                    id="threshold-155"
+                    class="stat-number"
+                >
+                    155
+                </span>
+
+                <small>créditos para IX</small>
+
+            </div>
+
+            <div id="threshold-box-175">
+
+                <span
+                    id="threshold-175"
+                    class="stat-number"
+                >
+                    175
+                </span>
+
+                <small>créditos para X</small>
+
+            </div>
+
+        </div>
+
+        <p class="progress-note">
+            Simulación referencial del plan; no sustituye
+            la matrícula del SAA. Se cuentan solo los
+            electivos que marques.
+        </p>
+
+    </section>
+
+    <!-- LEYENDA -->
+    <section class="legend" aria-label="Leyenda">
+
+        <span>
+            <i class="dot selected"></i>
+            Seleccionado
+        </span>
+
+        <span>
+            <i class="dot prereq"></i>
+            Prerrequisitos
+        </span>
+
+        <span>
+            <i class="dot dependent"></i>
+            Dependientes
+        </span>
+
+        <span>
+            <i class="dot elective"></i>
+            Electivo
+        </span>
+
+        <span id="threshold-legend">
+            <i class="dot threshold"></i>
+            Créditos mínimos
+        </span>
+
+        <span id="progress-legend" hidden>
+            <i class="dot approved"></i>
+            Aprobado
+        </span>
+
+        <span class="hint">
+            Selecciona un curso para ver sus conexiones.
+        </span>
+
+    </section>
+
+    <!-- MALLA CURRICULAR -->
+    <main class="workspace">
+
+        <section class="graph" aria-label="Mapa curricular">
+
+            <div
+                class="viewport"
+                id="viewport"
+                tabindex="0"
+                aria-label="Malla desplazable"
+            >
+
+                <div id="sizer">
+
+                    <div id="canvas">
+
+                        <div id="columns"></div>
+
+                        <svg
+                            id="edges"
+                            aria-hidden="true"
+                        ></svg>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            <!-- CONTROLES DE ZOOM -->
+            <div class="zoom-tools" aria-label="Zoom">
+
+                <button
+                    id="minus"
+                    title="Alejar"
+                    aria-label="Alejar"
+                >
+                    −
+                </button>
+
+                <button
+                    id="zoom-label"
+                    title="Restablecer zoom"
+                >
+                    100%
+                </button>
+
+                <button
+                    id="plus"
+                    title="Acercar"
+                    aria-label="Acercar"
+                >
+                    +
+                </button>
+
+                <button
+                    id="fit"
+                    title="Ver malla completa"
+                    aria-label="Ver malla completa"
+                >
+                    ⛶
+                </button>
+
+            </div>
+
+        </section>
+
+        <!-- PANEL LATERAL -->
+        <aside
+            id="details"
+            class="details"
+            aria-label="Información de la asignatura"
+        >
+
+            <div id="detail-content"></div>
+
+        </aside>
+
+    </main>
+
+    <!-- PIE DE PÁGINA -->
+    <footer>
+
+        Centro de estudiantes de Ingeniería Electrónica 2026
+        · Universidad Nacional de San Agustín de Arequipa
+
+        <span id="footer-plan">
+            Plan 2025 · Fuente: SAA, 16/12/2026
+        </span>
+
+    </footer>
+
 </div>
+
 <script type="module" src="./src/App.js"></script>
-</body></html>
+
+</body>
+</html>
